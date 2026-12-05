@@ -8,8 +8,8 @@ from jwt.algorithms import RSAAlgorithm, RSAPublicKey
 
 from app_vaccines.config.settings import settings
 
-ISSUER = f"{settings.KEYCLOAK_URL}/realms/{settings.KEYCLOAK_REALM}"
-OIDC_CONFIG_URL = f"{ISSUER}/.well-known/openid-configuration"
+ISSUER = f"{settings.KEYCLOAK_PUBLIC_URL}/realms/{settings.KEYCLOAK_REALM}"
+OIDC_CONFIG_URL = f"{settings.KEYCLOAK_INTERNAL_URL}/realms/{settings.KEYCLOAK_REALM}/.well-known/openid-configuration"
 
 _oidc_config: dict | None = None
 _jwks_keys: dict[str, RSAPublicKey] = {}  # kid -> публичный ключ
@@ -29,16 +29,28 @@ async def get_oidc_config() -> dict:
 
 
 async def _fetch_jwks() -> dict[str, RSAPublicKey]:
-    """Ходит в сеть за JWKS и разбирает ключи. Сеть - только здесь."""
     config = await get_oidc_config()
 
+    # Keycloak публикует JWKS URI с публичным адресом.
+    # Для обращения из Docker заменяем его на внутренний.
+    jwks_url = config["jwks_uri"].replace(
+        settings.KEYCLOAK_PUBLIC_URL.rstrip("/"),
+        settings.KEYCLOAK_INTERNAL_URL.rstrip("/"),
+        1,
+    )
+
     async with httpx.AsyncClient() as client:
-        response = await client.get(config["jwks_uri"])
+        response = await client.get(jwks_url)
         response.raise_for_status()
         jwks = response.json()
 
-    # from_jwk - чистый разбор JSON в объект ключа, без сети
-    return {key["kid"]: cast(RSAPublicKey, RSAAlgorithm.from_jwk(key)) for key in jwks["keys"]}
+    return {
+        key["kid"]: cast(
+            RSAPublicKey,
+            RSAAlgorithm.from_jwk(key),
+        )
+        for key in jwks["keys"]
+    }
 
 
 async def _get_signing_key(kid: str) -> RSAPublicKey:

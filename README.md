@@ -36,7 +36,7 @@ uvicorn app_vaccines.main:app --reload
 Для разработки (тесты, линтер, типизация) понадобится ещё один файл зависимостей:
  
 ```bash
-pip install -r requirements.txt -r requirements-dev.txt
+pip install -r requirements.txt -r requirements_dev.txt
 ```
 
 ### Запуск тестов

@@ -6,7 +6,8 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_asyn
 # setdefault() ничего не перезапишет, если переменная уже задана - ни через
 # реальный .env локально, ни через env в CI (.github/workflows/tests.yml)
 os.environ.setdefault("PATH_TO_DB", "sqlite+aiosqlite:///./test.db")
-os.environ.setdefault("KEYCLOAK_URL", "http://localhost:8080")
+os.environ.setdefault("KEYCLOAK_INTERNAL_URL", "http://keycloak:8080")
+os.environ.setdefault("KEYCLOAK_PUBLIC_URL", "http://localhost:8080")
 os.environ.setdefault("KEYCLOAK_REALM", "test-realm")
 os.environ.setdefault("KEYCLOAK_CLIENT_ID", "test-client")
 
