@@ -76,6 +76,14 @@ def reset_keycloak_cache():
     keycloak._jwks_keys = {}
 
 
+def get_internal_jwks_url(oidc_config):
+    return oidc_config["jwks_uri"].replace(
+        settings.KEYCLOAK_PUBLIC_URL.rstrip("/"),
+        settings.KEYCLOAK_INTERNAL_URL.rstrip("/"),
+        1,
+    )
+
+
 @pytest.fixture
 def mock_keycloak_network(monkeypatch, oidc_config, jwks_document):
     """Подменяет httpx.AsyncClient.get так, чтобы код думал, что реально сходил в сеть,
@@ -88,7 +96,7 @@ def mock_keycloak_network(monkeypatch, oidc_config, jwks_document):
         if url == keycloak.OIDC_CONFIG_URL:
             calls["oidc"] += 1
             return _FakeResponse(oidc_config)
-        if url == oidc_config["jwks_uri"]:
+        if get_internal_jwks_url(oidc_config):
             calls["jwks"] += 1
             return _FakeResponse(jwks_document)
         raise AssertionError(f"Неожиданный запрос в тесте: {url}")
@@ -237,7 +245,7 @@ async def test_decode_token_self_heals_on_key_rotation(
     calls = {"jwks": 0}
 
     async def fake_get(self, url, *args, **kwargs):
-        if url == oidc_config["jwks_uri"]:
+        if get_internal_jwks_url(oidc_config):
             calls["jwks"] += 1
             # Keycloak уже отдаёт ОБНОВЛЁННЫЙ набор - старый ключ ещё жив
             # (грейс-период), плюс появился новый
@@ -275,7 +283,7 @@ async def test_decode_token_retries_once_if_key_still_missing_after_first_refres
     calls = {"jwks": 0}
 
     async def fake_get(self, url, *args, **kwargs):
-        if url == oidc_config["jwks_uri"]:
+        if url == get_internal_jwks_url(oidc_config):
             calls["jwks"] += 1
             if calls["jwks"] == 1:
                 return _FakeResponse({"keys": []})  # первый раз - ключа ещё нет нигде

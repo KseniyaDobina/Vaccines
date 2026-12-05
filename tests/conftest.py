@@ -1,3 +1,5 @@
+from tests.config import TestingSessionLocal, test_engine
+
 from datetime import date
 
 import pytest_asyncio
@@ -8,7 +10,6 @@ from app_vaccines.main import app
 from app_vaccines.models.database import get_session
 from app_vaccines.models.db_models import Base, User, Vaccine
 from app_vaccines.models.schemas import CurrentUser
-from tests.config import TestingSessionLocal, test_engine
 
 
 @pytest_asyncio.fixture
