@@ -9,8 +9,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      PATH_TO_DB: sqlite+aiosqlite:///./ci.db
-      KEYCLOAK_URL: http://localhost:8080
+      PATH_TO_DB: sqlite+aiosqlite:///./test.db
+      KEYCLOAK_INTERNAL_URL: http://keycloak:8080
+      KEYCLOAK_PUBLIC_URL: http://localhost:8080
       KEYCLOAK_REALM: test-realm
       KEYCLOAK_CLIENT_ID: test-client
 
