@@ -3,3 +3,4 @@
 data/vaccines_db.sqlite3
 test.db
 .coverage
+keycloak_data_backup.tar.gz
