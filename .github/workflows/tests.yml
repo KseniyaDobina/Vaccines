@@ -8,6 +8,10 @@ jobs:
   tests:
     runs-on: ubuntu-latest
 
+    defaults:
+      run:
+        working-directory: backend
+
     env:
       PATH_TO_DB: sqlite+aiosqlite:///./test.db
       KEYCLOAK_INTERNAL_URL: http://keycloak:8080
