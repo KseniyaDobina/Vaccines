@@ -1,122 +1,133 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import {useEffect, useMemo, useState, type FormEvent} from "react";
+import {Sidebar} from "./components/layout/Sidebar";
+import {Header} from "./components/layout/Header";
+import {MobileNavigation} from "./components/layout/MobileNavigation";
+import {Toast} from "./components/common/Toast";
+import {DashboardPage} from "./pages/Dashboard/DashboardPage";
+import {VaccinationsPage} from "./pages/Vaccinations/VaccinationsPage";
+import {FuturePlan} from "./pages/VaccinationPlan/FuturePlan";
+import {ProfilePage} from "./pages/Profile/ProfilePage";
+import {AboutPage} from "./pages/About/AboutPage";
+import {AddVaccinationModal} from "./features/vaccinations/components/AddVaccinationModal";
+import {initialVaccinations} from "./features/vaccinations/data/initialVaccinations";
+import type {Vaccination, Profile} from "./types/vaccination";
+import {sectionSubtitle} from "./app/sectionSubtitle";
+import type {SectionName} from "./components/layout/navigation";
 
-function App() {
-  const [count, setCount] = useState(0)
+export default function App() {
+    const [activeSection, setActiveSection] = useState<SectionName>("Обзор");
+    const [isAddModalOpen, setIsAddModalOpen] = useState(false);
+    const [vaccinations, setVaccinations] = useState<Vaccination[]>(initialVaccinations);
+    const [isToastVisible, setIsToastVisible] = useState(false);
+    const [viewMode, setViewMode] = useState<"list" | "calendar">("list");
+    const [isEditingProfile, setIsEditingProfile] = useState(false);
+    const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false);
+    const [profile, setProfile] = useState<Profile>({
+        fullName: "Имя пользователя",
+        email: "user@example.com",
+        birthday: "2000-01-01"
+    });
 
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
+    useEffect(() => {
+        function handleEscape(event: KeyboardEvent) {
+            if (event.key === "Escape") {
+                setIsAddModalOpen(false);
+                setIsProfileMenuOpen(false);
+            }
+        }
+
+        document.addEventListener("keydown", handleEscape);
+        return () => document.removeEventListener("keydown", handleEscape);
+    }, []);
+
+    useEffect(() => {
+        if (!isToastVisible) return;
+        const timeoutId = window.setTimeout(() => setIsToastVisible(false), 3000);
+        return () => window.clearTimeout(timeoutId);
+    }, [isToastVisible]);
+
+    const totalCompleted = useMemo(() => vaccinations.filter((item) => item.status === "done").length, [vaccinations]);
+    const visibleVaccinations = activeSection === "Мои прививки" ? vaccinations : vaccinations.slice(0, 3);
+
+    function handleAddVaccination(event: FormEvent<HTMLFormElement>) {
+        event.preventDefault();
+        const form = new FormData(event.currentTarget);
+        const dateValue = String(form.get("date") ?? "");
+        const formattedDate = dateValue ? new Intl.DateTimeFormat("ru-RU", {
+            day: "2-digit",
+            month: "long",
+            year: "numeric"
+        }).format(new Date(`${dateValue}T12:00:00`)) : "Дата не указана";
+        setVaccinations((current) => [{
+            id: Date.now(),
+            name: String(form.get("name") ?? ""),
+            dose: String(form.get("dose") ?? ""),
+            date: formattedDate,
+            clinic: String(form.get("clinic") ?? ""),
+            status: "done",
+            tone: "blue"
+        }, ...current]);
+        setIsAddModalOpen(false);
+        setIsToastVisible(true);
+    }
+
+    function handleSaveProfile(event: FormEvent<HTMLFormElement>) {
+        event.preventDefault();
+        const form = new FormData(event.currentTarget);
+        setProfile({
+            fullName: String(form.get("fullName") ?? ""),
+            email: String(form.get("email") ?? ""),
+            birthday: String(form.get("birthday") ?? "")
+        });
+        setIsEditingProfile(false);
+        setIsToastVisible(true);
+    }
+
+    function navigate(section: SectionName) {
+        setActiveSection(section);
+        setIsProfileMenuOpen(false);
+    }
+
+    return (
+        <div className="min-h-screen bg-[#f6f7fc] text-[#292b45]">
+            <Sidebar active={activeSection} onNavigate={navigate}/>
+            <main className="min-w-0 pb-32 xl:ml-[264px] xl:pb-12 2xl:ml-[288px]">
+                <Header profile={profile} isProfileMenuOpen={isProfileMenuOpen}
+                        onToggleProfileMenu={() => setIsProfileMenuOpen((open) => !open)}
+                        onNavigate={navigate}/>
+                <div
+                    className="relative mx-auto w-full max-w-[1320px] min-w-0 px-4 py-8 sm:px-8 lg:px-11 lg:py-11 2xl:max-w-[1720px] 2xl:px-14 2xl:py-14 min-[2300px]:max-w-[2040px] min-[2300px]:px-16 min-[3200px]:max-w-[2280px]">
+                    <section className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+                        <div>
+                            <h1 className="text-3xl font-extrabold tracking-[-.045em] sm:text-[40px]">
+                             {activeSection === "Обзор" ? `Добрый день, ${profile.fullName.split(" ")[0]}` : activeSection}
+                            </h1>
+                            <p className="mt-2 text-sm text-[#5f627b] sm:text-base">{sectionSubtitle(activeSection)}</p>
+                        </div>
+                        {(activeSection === "Обзор" || activeSection === "Мои прививки") &&
+                            <button onClick={() => setIsAddModalOpen(true)}
+                                    className="flex h-12 items-center justify-center gap-2 rounded-xl bg-[#566da8] px-5 text-sm font-bold text-white shadow-[0_8px_22px_rgba(111,130,189,.24)] transition hover:-translate-y-0.5 hover:bg-[#475c96]">
+                                <span aria-hidden="true">＋</span>Добавить прививку</button>}
+                    </section>
+                    {activeSection === "Обзор" &&
+                        <DashboardPage vaccinations={visibleVaccinations} totalCompleted={totalCompleted}
+                                       onShowAll={() => navigate("Мои прививки")}
+                                       onOpenPlan={() => navigate("План прививок")}/>}
+                    {activeSection === "Мои прививки" &&
+                        <VaccinationsPage items={visibleVaccinations} viewMode={viewMode}
+                                          onViewModeChange={setViewMode}/>}
+                    {activeSection === "План прививок" && <FuturePlan/>}
+                    {activeSection === "Профиль" && <ProfilePage profile={profile} editing={isEditingProfile}
+                                                                 onEdit={() => setIsEditingProfile(true)}
+                                                                 onCancel={() => setIsEditingProfile(false)}
+                                                                 onSave={handleSaveProfile}/>}
+                    {activeSection === "О проекте" && <AboutPage/>}
+                </div>
+            </main>
+            <MobileNavigation active={activeSection} onNavigate={navigate}/>
+            <AddVaccinationModal open={isAddModalOpen} onClose={() => setIsAddModalOpen(false)}
+                                 onSubmit={handleAddVaccination}/>
+            <Toast visible={isToastVisible}/>
         </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+    );
 }
-
-export default App
