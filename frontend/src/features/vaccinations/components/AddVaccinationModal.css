@@ -1,0 +1,168 @@
+
+/* Затемнение фона */
+
+.vaccination-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+    background: rgb(41 43 69 / 45%);
+    backdrop-filter: blur(4px);
+}
+
+/* Само окно */
+
+.vaccination-modal {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    max-width: 480px;
+    max-height: 92dvh;
+
+    padding: 32px;
+    border-radius: 26px;
+    background: #fdfcff;
+    box-shadow: 0 20px 60px rgb(41 43 69 / 18%);
+
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: none;
+}
+
+.vaccination-modal::-webkit-scrollbar {
+    display: none;
+}
+
+/* Заголовок */
+
+.vaccination-modal__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 28px;
+}
+
+.vaccination-modal__subtitle {
+    margin: 0;
+    color: #546aa8;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.vaccination-modal__title {
+    margin: 8px 0 0;
+    color: #292b45;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+}
+
+/* Кнопка закрытия */
+
+.vaccination-modal__close {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+
+    border: none;
+    border-radius: 50%;
+    background: #eff0f8;
+    color: #4f526c;
+
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.vaccination-modal__close:hover {
+    background: #e3e5f2;
+}
+
+/* Форма */
+
+.vaccination-modal__form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+}
+
+/* Два поля в одной строке */
+
+.vaccination-modal__row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+/* Кнопка сохранения */
+
+.vaccination-modal__submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    width: 100%;
+    min-height: 48px;
+    margin-top: 4px;
+
+    border: none;
+    border-radius: 12px;
+    background: #566da8;
+    color: white;
+
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.vaccination-modal__submit:hover {
+    background: #485f9b;
+}
+
+.vaccination-modal__submit:active {
+    transform: scale(0.98);
+}
+
+/* Адаптация для телефона */
+
+@media (max-width: 600px) {
+    .vaccination-modal-overlay {
+        align-items: flex-end;
+        padding: 0;
+    }
+
+    .vaccination-modal {
+        max-width: none;
+        max-height: 92dvh;
+        padding: 24px 20px;
+        padding-bottom: max(24px, env(safe-area-inset-bottom));
+
+        border-radius: 26px 26px 0 0;
+    }
+
+    .vaccination-modal__title {
+        font-size: 21px;
+    }
+}
+
+@media (max-width: 380px) {
+    .vaccination-modal__row {
+        grid-template-columns: 1fr;
+    }
+}

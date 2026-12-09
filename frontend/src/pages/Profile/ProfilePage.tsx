@@ -1,16 +1,17 @@
 import type {FormEvent} from "react";
-import type {Profile} from "../../types/vaccination";
+import type {Profile} from "@/types/vaccination.ts";
 import {Icon} from "../../components/ui/Icon";
-import {Field} from "../../components/ui/Field";
+import {Field} from "../../components/ui/Field/Field";
 import {ProfileData} from "./ProfileData";
+import {DatePicker} from "@/components/ui/DatePicker/DatePicker.tsx";
 
-type ProfilePageProps = {
-    profile: Profile;
-    editing: boolean;
-    onEdit: () => void;
-    onCancel: () => void;
-    onSave: (event: FormEvent<HTMLFormElement>) => void
-};
+// type ProfilePageProps = {
+//     profile: Profile;
+//     editing: boolean;
+//     onEdit: () => void;
+//     onCancel: () => void;
+//     onSave: (event: FormEvent<HTMLFormElement>) => void
+// };
 
 export function ProfilePage({
                                 profile,
@@ -46,8 +47,12 @@ export function ProfilePage({
                         <Field label="ФИО" name="fullName" defaultValue={profile.fullName} required/>
                         <Field label="Электронная почта" name="email" type="email" defaultValue={profile.email}
                                required/>
-                        <Field label="Дата рождения" name="birthday" type="date" defaultValue={profile.birthday}
-                               required/>
+                        <DatePicker
+                            label="Дата рождения"
+                            name="date"
+                            placeholder="Дата"
+                            defaultValue={profile.birthday}
+                            required/>
                         <div className="grid gap-3 pt-2 sm:flex sm:flex-wrap">
                             <button
                                 className="min-h-12 rounded-xl bg-[#566da8] px-5 py-3 text-xs font-extrabold text-white">Сохранить

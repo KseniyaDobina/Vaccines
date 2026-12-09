@@ -1,0 +1,206 @@
+
+.date-picker {
+    position: relative;
+    display: block;
+    min-width: 0;
+}
+
+.date-picker__label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #555872;
+}
+
+.date-picker__control {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.date-picker__input {
+    width: 100%;
+    height: 48px;
+    padding: 0 44px 0 16px;
+
+    border: 1px solid #aeb2c7;
+    border-radius: 12px;
+    background: white;
+
+    font-size: 14px;
+    color: #292b45;
+    outline: none;
+
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.date-picker__input::placeholder {
+    color: #9295a8;
+}
+
+.date-picker__input:hover {
+    border-color: #7b8fc7;
+    box-shadow: 0 0 0 3px rgb(99 120 181 / 12%);
+}
+
+.date-picker__input:focus {
+    border-color: #4f64a3;
+    box-shadow: 0 0 0 3px rgb(99 120 181 / 25%);
+}
+
+.date-picker__toggle {
+    position: absolute;
+    right: 12px;
+
+    border: none;
+    background: transparent;
+    color: #737da8;
+
+    font-size: 18px;
+    cursor: pointer;
+}
+
+/* Календарь теперь находится вне модального окна */
+
+.date-picker__calendar {
+    position: fixed;
+    z-index: 2000;
+
+    width: 280px;
+    max-width: calc(100vw - 32px);
+    box-sizing: border-box;
+
+    padding: 16px;
+    border: 1px solid #e1e3ed;
+    border-radius: 16px;
+
+    background: white;
+    box-shadow: 0 8px 28px rgb(40 43 69 / 15%);
+}
+
+/* Заголовок календаря */
+
+
+.date-picker__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 16px;
+}
+
+.date-picker__header > button {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+
+    border: none;
+    border-radius: 8px;
+    background: #f3f2fa;
+    color: #555872;
+
+    font-size: 22px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.date-picker__header > button:hover {
+    background: #e8e7f5;
+}
+
+.date-picker__selectors {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-width: 0;
+}
+
+.date-picker__month,
+.date-picker__year {
+    height: 32px;
+    padding: 0 6px;
+
+    border: none;
+    border-radius: 8px;
+    background: #f3f2fa;
+    color: #292b45;
+
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    outline: none;
+}
+
+.date-picker__month {
+    max-width: 125px;
+}
+
+.date-picker__year {
+    width: 76px;
+    max-width: 76px;
+    padding: 0 4px;
+    font-size: 12px;
+}
+
+.date-picker__year option {
+    padding: 4px 8px;
+}
+
+.date-picker__month:hover,
+.date-picker__year:hover {
+    background: #e8e7f5;
+}
+
+.date-picker__month:focus,
+.date-picker__year:focus {
+    box-shadow: 0 0 0 2px rgb(99 120 181 / 25%);
+}
+
+/* Сетка календаря */
+
+.date-picker__grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    text-align: center;
+}
+
+.date-picker__weekday {
+    padding: 6px 0;
+    color: #9295a8;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.date-picker__day {
+    height: 32px;
+
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: #292b45;
+
+    font-size: 13px;
+    cursor: pointer;
+
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.date-picker__day:hover {
+    background: #eeedfa;
+}
+
+.date-picker__day.is-today {
+    border: 1px solid #9ca8d4;
+}
+
+.date-picker__day.is-selected {
+    background: #6576b5;
+    color: white;
+}
+
+.date-picker__day.is-selected:hover {
+    background: #53669f;
+}
