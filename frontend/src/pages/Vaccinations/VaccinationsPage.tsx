@@ -15,10 +15,13 @@ export function VaccinationsPage({items, viewMode, onViewModeChange}: Vaccinatio
             <div
                 className="grid w-full grid-cols-2 rounded-xl border border-[#b9bdcf] bg-[#fdfcff] p-1 sm:flex sm:w-auto">
                 <ViewButton active={viewMode === "list"} icon="list" label="Список"
-                            onClick={() => onViewModeChange("list")}/><ViewButton active={viewMode === "calendar"}
-                                                                                  icon="calendar" label="Календарь"
-                                                                                  onClick={() => onViewModeChange("calendar")}/>
+                            onClick={() => onViewModeChange("list")}/>
+                <ViewButton active={viewMode === "calendar"}
+                            icon="calendar"
+                            label="Календарь"
+                            onClick={() => onViewModeChange("calendar")}/>
             </div>
         </div>
-        {viewMode === "list" ? <VaccinationList items={items}/> : <VaccinationCalendar items={items}/>}</section>;
+        {viewMode === "list" ? <VaccinationList items={items}/> : <VaccinationCalendar items={items}/>}
+    </section>;
 }

@@ -1,5 +1,6 @@
 import {useState, type FormEvent} from "react";
 import {Icon} from "../../components/ui/Icon";
+import {Field} from "@/components/ui/Field.tsx";
 
 export function FuturePlan() {
     const [plans, setPlans] = useState([
@@ -104,12 +105,9 @@ export function FuturePlan() {
                 <p className="mt-2 text-xs leading-5 text-[#5e5b73]">Запланируйте вакцину самостоятельно. Запись можно
                     удалить в любой момент.</p>
                 <form onSubmit={addPlan} className="mt-5 space-y-3">
-                    <input name="name" required placeholder="Название вакцины"
-                           className="h-12 w-full min-w-0 rounded-xl border border-[#9f9bb8] bg-white/80 px-3 text-xs font-semibold outline-none placeholder:text-[#666980] focus:bg-white"/>
-                    <input name="age" required placeholder="Возраст, например: В 20 лет"
-                           className="h-12 w-full min-w-0 rounded-xl border border-[#9f9bb8] bg-white/80 px-3 text-xs font-semibold outline-none placeholder:text-[#666980] focus:bg-white"/>
-                    <input name="date" type="date" required placeholder="Дата или год"
-                           className="h-12 w-full min-w-0 rounded-xl border border-[#9f9bb8] bg-white/80 px-3 text-xs font-semibold outline-none placeholder:text-[#666980] focus:bg-white"/>
+                    <Field name="name" placeholder="Название вакцины" required/>
+                    <Field name="age" type="number" min={0} max={120} placeholder="Возраст, например: В 20 лет" required/>
+                    <Field name="date" type="date" placeholder="Дата или год" required/>
                     <button
                         className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#5d568d] text-xs font-extrabold text-white transition hover:bg-[#4e477e]">
                         <Icon name="plus" size={16}/>Добавить вакцину
