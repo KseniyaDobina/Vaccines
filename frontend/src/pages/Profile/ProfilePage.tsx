@@ -1,17 +1,8 @@
 import type {FormEvent} from "react";
-import type {Profile} from "@/types/vaccination.ts";
 import {Icon} from "../../components/ui/Icon";
 import {Field} from "../../components/ui/Field/Field";
 import {ProfileData} from "./ProfileData";
 import {DatePicker} from "@/components/ui/DatePicker/DatePicker.tsx";
-
-// type ProfilePageProps = {
-//     profile: Profile;
-//     editing: boolean;
-//     onEdit: () => void;
-//     onCancel: () => void;
-//     onSave: (event: FormEvent<HTMLFormElement>) => void
-// };
 
 export function ProfilePage({
                                 profile,

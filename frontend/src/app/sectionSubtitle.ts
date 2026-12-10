@@ -1,4 +1,5 @@
-import type { SectionName } from "../components/layout/navigation";
+import type { SectionName } from "../components/Layout/navigation";
+
 export function sectionSubtitle(section: SectionName): string {
  const subtitles: Partial<Record<SectionName, string>> = {
   "Мои прививки": "История уже сделанных вакцинаций.",

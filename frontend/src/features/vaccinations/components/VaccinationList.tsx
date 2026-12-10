@@ -1,7 +1,5 @@
-import type {Vaccination} from "../../../types/vaccination";
+import type {Vaccination} from "@/types/vaccination.ts";
 import {VaccinationRow} from "./VaccinationRow";
-
-type VaccinationListProps = { items: Vaccination[]; onShowAll?: () => void };
 
 export function VaccinationList({items, onShowAll}: { items: Vaccination[]; onShowAll?: () => void }) {
     return (

@@ -1,7 +1,5 @@
-import type {Vaccination} from "../../../types/vaccination";
-import {Icon} from "../../../components/ui/Icon";
-
-type VaccinationRowProps = { item: Vaccination };
+import type {Vaccination} from "@/types/vaccination.ts";
+import {Icon} from "@/components/ui/Icon.tsx";
 
 export function VaccinationRow({item}: { item: Vaccination }) {
     const colors = {

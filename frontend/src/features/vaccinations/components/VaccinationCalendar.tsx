@@ -1,5 +1,4 @@
 import type {Vaccination} from "../../../types/vaccination";
-import {Icon} from "../../../components/ui/Icon";
 
 export function VaccinationCalendar({items}: { items: Vaccination[] }) {
     const months = [
