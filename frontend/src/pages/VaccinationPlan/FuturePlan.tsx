@@ -42,12 +42,15 @@ export function FuturePlan() {
     function addPlan(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
         const form = new FormData(event.currentTarget);
+        const dateValue = String(form.get("date") ?? "");
         setPlans((items) => [
             ...items,
             {
                 id: Date.now(),
-                age: String(form.get("age")),
-                date: String(form.get("date")),
+                age: `В ${form.get("age")} лет`,
+                date: new Intl.DateTimeFormat("ru-RU", {
+                    day: "numeric", month: "long", year: "numeric"
+                }).format(new Date(`${dateValue}T12:00:00`)),
                 name: String(form.get("name")),
                 note: "Добавлено пользователем",
                 current: false,
@@ -107,7 +110,7 @@ export function FuturePlan() {
                     удалить в любой момент.</p>
                 <form onSubmit={addPlan} className="mt-5 space-y-3">
                     <Field name="name" placeholder="Название вакцины" required/>
-                    <Field name="age" type="number" min={0} max={120} placeholder="Возраст, например: В ${age} лет" required/>
+                    <Field name="age" type="number" min={0} max={120} placeholder="Возраст, например: В 27 лет" required/>
                     <DatePicker name="date" placeholder="Дата" required/>
                     <button
                         className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#5d568d] text-xs font-extrabold text-white transition hover:bg-[#4e477e]">
