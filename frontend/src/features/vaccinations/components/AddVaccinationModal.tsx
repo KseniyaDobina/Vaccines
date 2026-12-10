@@ -1,7 +1,7 @@
 import type {FormEvent} from "react";
 import {Icon} from "@/components/ui/Icon.tsx";
-import {Field} from "@/components/ui/Field/Field.tsx";
-import {DatePicker} from "@/components/ui/DatePicker/DatePicker.tsx";
+import {Field} from "@/components/ui/Field/Field";
+import {DatePicker} from "@/components/ui/DatePicker/DatePicker";
 
 import "./AddVaccinationModal.css";
 

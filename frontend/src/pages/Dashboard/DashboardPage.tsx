@@ -1,7 +1,7 @@
-import {Icon} from "../../components/ui/Icon";
-import {StatCard} from "../../features/dashboard/components/StatCard";
-import {VaccinationList} from "../../features/vaccinations/components/VaccinationList";
-import type {Vaccination} from "../../types/vaccination";
+import {Icon} from "@/components/ui/Icon";
+import {StatCard} from "@/features/dashboard/components/StatCard";
+import {VaccinationList} from "@/features/vaccinations/components/VaccinationList";
+import type {Vaccination} from "@/types/vaccination";
 
 type DashboardPageProps = {
     vaccinations: Vaccination[];

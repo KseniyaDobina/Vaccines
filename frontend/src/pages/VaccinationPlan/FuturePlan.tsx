@@ -1,7 +1,7 @@
 import {useState, type FormEvent} from "react";
-import {Icon} from "../../components/ui/Icon";
-import {Field} from "@/components/ui/Field/Field.tsx";
-import {DatePicker} from "@/components/ui/DatePicker/DatePicker.tsx";
+import {Icon} from "@/components/ui/Icon";
+import {Field} from "@/components/ui/Field/Field";
+import {DatePicker} from "@/components/ui/DatePicker/DatePicker";
 
 export function FuturePlan() {
     const [plans, setPlans] = useState([
@@ -107,7 +107,7 @@ export function FuturePlan() {
                     удалить в любой момент.</p>
                 <form onSubmit={addPlan} className="mt-5 space-y-3">
                     <Field name="name" placeholder="Название вакцины" required/>
-                    <Field name="age" type="number" min={0} max={120} placeholder="Возраст, например: В 20 лет" required/>
+                    <Field name="age" type="number" min={0} max={120} placeholder="Возраст, например: В ${age} лет" required/>
                     <DatePicker name="date" placeholder="Дата" required/>
                     <button
                         className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#5d568d] text-xs font-extrabold text-white transition hover:bg-[#4e477e]">

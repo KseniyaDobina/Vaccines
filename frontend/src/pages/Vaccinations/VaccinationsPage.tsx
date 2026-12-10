@@ -1,7 +1,7 @@
-import {ViewButton} from "../../components/ui/ViewButton";
-import {VaccinationList} from "../../features/vaccinations/components/VaccinationList";
-import {VaccinationCalendar} from "../../features/vaccinations/components/VaccinationCalendar";
-import type {Vaccination} from "../../types/vaccination";
+import {ViewButton} from "@/components/ui/ViewButton";
+import {VaccinationList} from "@/features/vaccinations/components/VaccinationList";
+import {VaccinationCalendar} from "@/features/vaccinations/components/VaccinationCalendar";
+import type {Vaccination} from "@/types/vaccination";
 
 type VaccinationsPageProps = {
     items: Vaccination[];

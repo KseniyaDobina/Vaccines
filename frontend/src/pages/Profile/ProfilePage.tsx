@@ -1,8 +1,8 @@
 import type {FormEvent} from "react";
-import {Icon} from "../../components/ui/Icon";
-import {Field} from "../../components/ui/Field/Field";
+import {Icon} from "@/components/ui/Icon";
+import {Field} from "@/components/ui/Field/Field";
 import {ProfileData} from "./ProfileData";
-import {DatePicker} from "@/components/ui/DatePicker/DatePicker.tsx";
+import {DatePicker} from "@/components/ui/DatePicker/DatePicker";
 
 export function ProfilePage({
                                 profile,

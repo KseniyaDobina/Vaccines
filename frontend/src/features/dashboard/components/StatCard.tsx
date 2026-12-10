@@ -1,4 +1,4 @@
-import {Icon} from "../../../components/ui/Icon";
+import {Icon} from "@/components/ui/Icon";
 
 export function StatCard({value, label, hint, icon, color, progress}: {
     value: string;

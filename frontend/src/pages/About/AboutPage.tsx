@@ -1,4 +1,4 @@
-import {SocialLink} from "../../components/common/SocialLink";
+import {SocialLink} from "@/components/common/SocialLink";
 
 export function AboutPage() {
     return (

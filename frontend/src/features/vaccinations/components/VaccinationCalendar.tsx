@@ -1,4 +1,4 @@
-import type {Vaccination} from "../../../types/vaccination";
+import type {Vaccination} from "@/types/vaccination";
 
 export function VaccinationCalendar({items}: { items: Vaccination[] }) {
     const months = [
