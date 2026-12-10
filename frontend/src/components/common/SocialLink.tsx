@@ -1,5 +1,3 @@
-type SocialLinkProps = { label: string; title: string };
-
 export function SocialLink({label, title}: { label: string; title: string }) {
     return (
         <a href="#" onClick={(event) => event.preventDefault()} aria-label={title}

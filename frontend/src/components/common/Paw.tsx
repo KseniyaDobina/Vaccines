@@ -1,5 +1,3 @@
-type PawProps = { className?: string; small?: boolean };
-
 export function Paw({ className = "", small = false }: { className?: string; small?: boolean }) {
   return (
     <svg className={className} width={small ? 34 : 48} height={small ? 34 : 48} viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">

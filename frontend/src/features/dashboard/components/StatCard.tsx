@@ -1,14 +1,5 @@
 import {Icon} from "../../../components/ui/Icon";
 
-type StatCardProps = {
-    value: string;
-    label: string;
-    hint: string;
-    icon: "check" | "shield";
-    color: string;
-    progress?: boolean
-};
-
 export function StatCard({value, label, hint, icon, color, progress}: {
     value: string;
     label: string;

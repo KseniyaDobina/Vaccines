@@ -1,7 +1,7 @@
 import {useEffect, useMemo, useState, type FormEvent} from "react";
-import {Sidebar} from "./components/layout/Sidebar";
-import {Header} from "./components/layout/Header";
-import {MobileNavigation} from "./components/layout/MobileNavigation";
+import {Sidebar} from "@/components/Layout/Sidebar";
+import {Header} from "@/components/Layout/Header";
+import {MobileNavigation} from "@/components/Layout/MobileNavigation";
 import {Toast} from "./components/common/Toast";
 import {DashboardPage} from "./pages/Dashboard/DashboardPage";
 import {VaccinationsPage} from "./pages/Vaccinations/VaccinationsPage";
@@ -12,7 +12,7 @@ import {AddVaccinationModal} from "./features/vaccinations/components/AddVaccina
 import {initialVaccinations} from "./features/vaccinations/data/initialVaccinations";
 import type {Vaccination, Profile} from "./types/vaccination";
 import {sectionSubtitle} from "./app/sectionSubtitle";
-import type {SectionName} from "./components/layout/navigation";
+import type {SectionName} from "@/components/Layout/navigation";
 
 export default function App() {
     const [activeSection, setActiveSection] = useState<SectionName>("Обзор");

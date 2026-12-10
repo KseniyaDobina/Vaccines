@@ -1,7 +1,5 @@
 import {Icon} from "./Icon";
 
-type ViewButtonProps = { active: boolean; icon: "list" | "calendar"; label: string; onClick: () => void };
-
 export function ViewButton({active, icon, label, onClick}: {
     active: boolean;
     icon: "list" | "calendar";

@@ -49,8 +49,8 @@ export function ProfilePage({
                                required/>
                         <DatePicker
                             label="Дата рождения"
-                            name="date"
-                            placeholder="Дата"
+                            name="birthday"
+                            placeholder="Дата рождения"
                             defaultValue={profile.birthday}
                             required/>
                         <div className="grid gap-3 pt-2 sm:flex sm:flex-wrap">

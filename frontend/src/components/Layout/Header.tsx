@@ -1,6 +1,6 @@
 import {Paw} from "../common/Paw";
 import {Icon} from "../ui/Icon";
-import type {Profile} from "../../types/vaccination";
+import type {Profile} from "@/types/vaccination.ts";
 import type {SectionName} from "./navigation";
 
 type HeaderProps = {
