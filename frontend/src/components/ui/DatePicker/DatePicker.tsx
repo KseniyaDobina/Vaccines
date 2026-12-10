@@ -177,16 +177,18 @@ export function DatePicker({
 
         function handleEscape(event: KeyboardEvent) {
             if (event.key === "Escape") {
+                event.preventDefault();
+                event.stopImmediatePropagation();
                 setIsOpen(false);
             }
         }
 
         document.addEventListener("pointerdown", handleOutsideClick);
-        document.addEventListener("keydown", handleEscape);
+        window.addEventListener("keydown", handleEscape, true);
 
         return () => {
             document.removeEventListener("pointerdown", handleOutsideClick);
-            document.removeEventListener("keydown", handleEscape);
+            window.removeEventListener("keydown", handleEscape, true);
         };
     }, [isOpen]);
 
