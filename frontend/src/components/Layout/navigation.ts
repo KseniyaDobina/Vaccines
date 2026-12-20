@@ -7,5 +7,6 @@ export const navItems: NavigationItem[] = [
   { label: "План прививок", icon: "calendar" },
   { label: "Профиль", icon: "user" },
   { label: "О проекте", icon: "info" },
+  { label: "Котик", icon: "cat" },
 ];
 export type SectionName = NavigationItem["label"];

@@ -12,6 +12,7 @@ export type IconName =
     | "shield"
     | "close"
     | "info"
+    | "cat"
     | "edit"
     | "logout"
     | "list";
@@ -61,6 +62,10 @@ export function Icon({
         close: <path d="m6 6 12 12M18 6 6 18"/>,
         info: <>
             <circle cx="12" cy="12" r="9"/>
+            <path d="M12 11v5M12 8h.01"/>
+        </>,
+        cat: <>
+            <circle cx="15" cy="15" r="10"/>
             <path d="M12 11v5M12 8h.01"/>
         </>,
         edit: <>

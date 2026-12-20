@@ -8,6 +8,7 @@ import {VaccinationsPage} from "./pages/Vaccinations/VaccinationsPage";
 import {FuturePlan} from "./pages/VaccinationPlan/FuturePlan";
 import {ProfilePage} from "./pages/Profile/ProfilePage";
 import {AboutPage} from "./pages/About/AboutPage";
+import CatPage from "./pages/Test/Loader";
 import {AddVaccinationModal} from "./features/vaccinations/components/AddVaccinationModal";
 import {initialVaccinations} from "./features/vaccinations/data/initialVaccinations";
 import type {Vaccination, Profile} from "./types/vaccination";
@@ -122,6 +123,7 @@ export default function App() {
                                                                  onCancel={() => setIsEditingProfile(false)}
                                                                  onSave={handleSaveProfile}/>}
                     {activeSection === "О проекте" && <AboutPage/>}
+                    {activeSection === "Котик" && <CatPage/>}
                 </div>
             </main>
             <MobileNavigation active={activeSection} onNavigate={navigate}/>
@@ -130,4 +132,5 @@ export default function App() {
             <Toast visible={isToastVisible}/>
         </div>
     );
+
 }

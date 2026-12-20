@@ -1,0 +1,188 @@
+
+.cat-demo {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    background: #f6f7fc;
+    overflow: hidden;
+}
+
+.cat-scene {
+    width: min(100%, 460px);
+    padding: 12px;
+}
+
+.cat-scene svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+/* Прыжок всего тела */
+.cat-body,
+.cat-head {
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.cat-body {
+    animation: cat-running 0.55s ease-in-out infinite alternate;
+}
+
+.cat-head {
+    transform-origin: 50% 85%;
+    animation: cat-head-move 0.55s ease-in-out infinite alternate;
+}
+
+/* Хвост */
+.cat-tail {
+    transform-box: fill-box;
+    transform-origin: right center;
+    animation: cat-tail-move 0.7s ease-in-out infinite alternate;
+}
+
+/* Движение лап */
+.cat-leg {
+    transform-box: fill-box;
+    transform-origin: top center;
+}
+
+.cat-leg-front {
+    animation: cat-leg-run 0.28s ease-in-out infinite alternate;
+}
+
+.cat-leg-front-two {
+    animation: cat-leg-run 0.28s ease-in-out infinite alternate-reverse;
+}
+
+.cat-leg-back {
+    animation: cat-leg-run 0.28s ease-in-out infinite alternate-reverse;
+}
+
+.cat-leg-back-two {
+    animation: cat-leg-run 0.28s ease-in-out infinite alternate;
+}
+
+/* Бабочка */
+.cat-butterfly {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: butterfly-flight 2s ease-in-out infinite;
+}
+
+.butterfly-wings {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: butterfly-wings 0.16s ease-in-out infinite alternate;
+}
+
+/* Тень */
+.cat-ground {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: cat-shadow 0.55s ease-in-out infinite alternate;
+}
+
+.cat-caption {
+    margin: 0;
+    color: #8291a3;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+}
+
+@keyframes cat-running {
+    from {
+        transform: translateY(0) rotate(-1deg);
+    }
+    to {
+        transform: translateY(-9px) rotate(1deg);
+    }
+}
+
+@keyframes cat-head-move {
+    from {
+        transform: rotate(-2deg);
+    }
+    to {
+        transform: rotate(3deg);
+    }
+}
+
+@keyframes cat-tail-move {
+    from {
+        transform: rotate(-12deg);
+    }
+    to {
+        transform: rotate(14deg);
+    }
+}
+
+@keyframes cat-leg-run {
+    from {
+        transform: rotate(-28deg);
+    }
+    to {
+        transform: rotate(28deg);
+    }
+}
+
+@keyframes butterfly-flight {
+    0%, 100% {
+        transform: translate(0, 0) rotate(-5deg);
+    }
+    25% {
+        transform: translate(9px, -19px) rotate(9deg);
+    }
+    50% {
+        transform: translate(19px, -5px) rotate(-7deg);
+    }
+    75% {
+        transform: translate(8px, -24px) rotate(8deg);
+    }
+}
+
+@keyframes butterfly-wings {
+    from {
+        transform: scaleX(1);
+    }
+    to {
+        transform: scaleX(0.15);
+    }
+}
+
+@keyframes cat-shadow {
+    from {
+        transform: scaleX(1);
+        opacity: 0.25;
+    }
+    to {
+        transform: scaleX(0.75);
+        opacity: 0.12;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cat-demo *,
+    .cat-demo *::before,
+    .cat-demo *::after {
+        animation: none !important;
+    }
+}
+
+
+/*Пока для теста */
+
+.cat-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    background: #ffffff;
+    color: #8291A3;
+}
