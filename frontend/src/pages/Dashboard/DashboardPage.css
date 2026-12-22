@@ -1,0 +1,361 @@
+
+/* ==============================
+   Dashboard layout
+   ============================== */
+
+.dashboard-overview {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr 1fr;
+    gap: 1rem;
+    margin-top: 2.25rem;
+}
+
+/* ==============================
+   Next vaccination card
+   ============================== */
+
+.dashboard-next {
+    position: relative;
+    min-height: 220px;
+    padding: 1.5rem;
+    overflow: hidden;
+
+    color: #29355f;
+    background: #cfd8f2;
+    border-radius: 24px;
+}
+
+.dashboard-next::before,
+.dashboard-next::after {
+    position: absolute;
+    z-index: 0;
+    content: "";
+    border: 24px solid rgb(255 255 255 / 30%);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.dashboard-next::before {
+    width: 176px;
+    height: 176px;
+    top: -56px;
+    right: -32px;
+    border-width: 30px;
+}
+
+.dashboard-next::after {
+    width: 160px;
+    height: 160px;
+    right: 80px;
+    bottom: -80px;
+}
+
+.dashboard-next__content {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2.25rem;
+    height: 100%;
+}
+
+.dashboard-next__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.dashboard-next__badge {
+    display: inline-block;
+    padding: 6px 12px;
+
+    color: #655980;
+    background: #efe2ff;
+    border-radius: 999px;
+
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.dashboard-next__title {
+    margin-top: 1.25rem;
+
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+}
+
+.dashboard-next__subtitle {
+    margin-top: 0.25rem;
+
+    color: #4f5c84;
+    font-size: 0.875rem;
+}
+
+.dashboard-next__icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+
+    width: 48px;
+    height: 48px;
+
+    background: rgb(255 255 255 / 55%);
+    border-radius: 16px;
+}
+
+.dashboard-next__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+
+    padding-top: 1.25rem;
+    border-top: 1px solid #aebbdc;
+}
+
+.dashboard-next__date-label {
+    color: #49567b;
+
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.dashboard-next__date {
+    margin-top: 0.25rem;
+
+    font-size: 0.875rem;
+    font-weight: 700;
+}
+
+.dashboard-next__button {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+
+    color: #435990;
+    background: #fff;
+    border: none;
+    border-radius: 50%;
+
+    cursor: pointer;
+    transition:
+            transform 0.2s ease,
+            background-color 0.2s ease;
+}
+
+.dashboard-next__button:hover {
+    background: #f0f2fc;
+    transform: translateX(3px);
+}
+
+/* ==============================
+   Dashboard content
+   ============================== */
+
+.dashboard-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+/* ==============================
+   Protection card
+   ============================== */
+
+.dashboard-protection {
+    padding: 1.5rem;
+
+    background: #fdfcff;
+    border: 1px solid #e1e3f0;
+    border-radius: 22px;
+}
+
+.dashboard-protection__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.dashboard-protection__title {
+    color: #2f304c;
+
+    font-size: 1.125rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+}
+
+.dashboard-protection__count {
+    color: #546aa8;
+
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+/* Progress chart */
+
+.dashboard-protection__chart {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 144px;
+    height: 144px;
+    margin: 1.75rem auto 0;
+
+    background: conic-gradient(
+            #546aa8 0% 86%,
+            #eaebf4 86% 100%
+    );
+
+    border-radius: 50%;
+}
+
+.dashboard-protection__chart-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 110px;
+    height: 110px;
+
+    background: #fdfcff;
+    border-radius: 50%;
+}
+
+.dashboard-protection__percentage {
+    color: #2f304c;
+
+    font-size: 1.875rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+}
+
+.dashboard-protection__status {
+    margin-top: 0.25rem;
+
+    color: #64677f;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.dashboard-protection__description {
+    margin-top: 1.5rem;
+
+    color: #5a5d75;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    text-align: center;
+}
+
+/* Protection button */
+
+.dashboard-protection__button {
+    width: 100%;
+    min-height: 44px;
+    margin-top: 1.25rem;
+    padding: 0.75rem;
+
+    color: #444861;
+    background: transparent;
+    border: 1px solid #aeb2c7;
+    border-radius: 12px;
+
+    font-size: 0.75rem;
+    font-weight: 800;
+
+    cursor: pointer;
+    transition:
+            background-color 0.2s ease,
+            border-color 0.2s ease;
+}
+
+.dashboard-protection__button:hover {
+    background: #f1f0f8;
+    border-color: #858ba9;
+}
+
+/* ==============================
+   Responsive
+   ============================== */
+
+@media (min-width: 1536px) {
+    .dashboard-overview {
+        margin-top: 2.75rem;
+        gap: 1.5rem;
+    }
+
+    .dashboard-next {
+        min-height: 248px;
+        padding: 2rem;
+    }
+
+    .dashboard-content {
+        grid-template-columns: minmax(0, 1fr) 370px;
+        gap: 2rem;
+        margin-top: 2.5rem;
+    }
+}
+
+@media (max-width: 1023px) {
+    .dashboard-overview {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dashboard-next {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 767px) {
+    .dashboard-content {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+        margin-top: 1.5rem;
+    }
+
+    .dashboard-overview {
+        margin-top: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .dashboard-overview {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .dashboard-next {
+        grid-column: auto;
+        min-height: 220px;
+        padding: 1.25rem;
+        border-radius: 20px;
+    }
+
+    .dashboard-next__title {
+        font-size: 1.375rem;
+    }
+
+    .dashboard-protection {
+        padding: 1.25rem;
+        border-radius: 18px;
+    }
+}

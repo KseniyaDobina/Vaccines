@@ -1,0 +1,161 @@
+
+/* ==============================
+   About page
+   ============================== */
+
+.about-page {
+    margin-top: 2.25rem;
+}
+
+/* Hero section */
+
+.about-hero {
+    padding: 2.5rem;
+    overflow: hidden;
+    position: relative;
+
+    color: #2f304c;
+    background: #d8d3eb;
+    border: 1px solid #aaa4c5;
+    border-radius: 28px;
+}
+
+.about-hero__content {
+    position: relative;
+    max-width: 760px;
+}
+
+.about-badge {
+    display: inline-block;
+    padding: 6px 12px;
+
+    color: #55506f;
+    background: rgb(255 255 255 / 65%);
+    border-radius: 999px;
+
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.about-hero__title {
+    max-width: 560px;
+    margin-top: 1.25rem;
+
+    font-size: 1.875rem;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.04em;
+}
+
+.about-hero__description {
+    max-width: 672px;
+    margin-top: 1rem;
+
+    color: #4e4b65;
+    font-size: 0.875rem;
+    line-height: 1.75;
+}
+
+/* Information cards */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.about-card {
+    padding: 1.5rem;
+
+    background: #fdfcff;
+    border: 1px solid #e1e3f0;
+    border-radius: 22px;
+
+    transition:
+            border-color 0.2s ease,
+            box-shadow 0.2s ease,
+            transform 0.2s ease;
+}
+
+.about-card:hover {
+    border-color: #c9c3df;
+    box-shadow: 0 8px 24px rgb(67 57 105 / 6%);
+    transform: translateY(-2px);
+}
+
+.about-card__label {
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.about-card__label--purple {
+    color: #65598c;
+}
+
+.about-card__label--blue {
+    color: #546aa8;
+}
+
+.about-card__title {
+    margin-top: 0.75rem;
+
+    color: #2f304c;
+    font-size: 1.25rem;
+    font-weight: 800;
+    line-height: 1.35;
+}
+
+.about-card__description {
+    max-width: 70ch;
+    margin-top: 0.75rem;
+
+    color: #5d6078;
+    font-size: 0.875rem;
+    line-height: 1.75;
+}
+
+/* Social links */
+
+.about-socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+    .about-page {
+        margin-top: 1.5rem;
+    }
+
+    .about-hero {
+        padding: 2rem;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .about-hero {
+        padding: 1.5rem;
+        border-radius: 22px;
+    }
+
+    .about-hero__title {
+        font-size: 1.625rem;
+    }
+
+    .about-card {
+        padding: 1.25rem;
+        border-radius: 18px;
+    }
+}
